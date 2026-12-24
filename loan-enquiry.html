@@ -410,7 +410,7 @@ function basePayload(stage){
   }, step1Fields(loan));
 }
 async function post(payload){
-  try{await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}catch(e){}
+  try{await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});}catch(e){}
 }
 async function submitStep1(){
   const name=val('fname').trim(), phone=cleanPhone(val('fphone')), loan=val('loanType');
