@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan Enquiry – Niluv Finance</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+  :root{--navy:#12294d;--navy-mid:#1b3a6b;--navy-light:#e8eff9;--gold:#b98a2f;--gold-light:#e2c98a;--gold-soft:#f7ecd2;--text:#1c2b42;--muted:#5a6b84;--border:#d7e1ef;--gold-border:#e3cf9f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:linear-gradient(180deg,#f2f6fc 0%,#eaf1fa 55%,#fdf8ec 100%);font-family:'DM Sans',sans-serif;color:var(--text);min-height:100vh}
+  nav{background:#fff;border-bottom:2px solid var(--gold-light);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 14px rgba(18,41,77,.08)}
+  .nav-brand{line-height:0}.nav-brand img{height:52px;width:auto;object-fit:contain;display:block}@media(max-width:480px){.nav-brand img{height:42px}nav{padding:10px 14px}}
+  .nav-back{font-size:.8rem;color:var(--navy-mid);text-decoration:none;font-weight:500}
+  .wrapper{max-width:560px;margin:40px auto;padding:0 18px 60px}
+  .page-header{text-align:center;margin-bottom:32px}
+  .badge{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#fffdf6,var(--gold-soft));border:1px solid var(--gold-border);border-radius:999px;padding:5px 18px 5px 6px;font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8a6414;margin-bottom:14px;box-shadow:0 3px 12px rgba(185,138,47,.16)}
+  .badge-icon{width:30px;height:30px;flex:0 0 auto;display:block;filter:drop-shadow(0 2px 4px rgba(18,41,77,.25))}
+  .page-header h1{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--navy);margin-bottom:10px}
+  .page-header p{font-size:.88rem;color:var(--muted);line-height:1.7}
+  .form-card{background:#fff;border:1px solid var(--border);border-top:3px solid var(--gold-light);border-radius:14px;padding:30px;box-shadow:0 10px 30px rgba(18,41,77,.10)}
+  .section-title{font-size:.65rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--navy-mid);margin:8px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--gold-border)}
+  .field{margin-bottom:16px}
+  .field label{font-size:.75rem;font-weight:600;color:var(--navy);display:block;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;background:#fbfdff;border:1px solid #c9d6e8;border-radius:8px;padding:12px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;resize:none}
+  .field input::placeholder,.field textarea::placeholder{color:#8a99b0}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(185,138,47,.18);background:#fff}
+  select option{background:#fff;color:var(--text)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .loan-section{display:none!important}
+  .loan-section.active{display:block!important}
+  .screen{display:none}
+  .screen.active{display:block}
+  .divider{border:none;border-top:1px solid var(--border);margin:20px 0}
+  .btn{width:100%;margin-top:8px;padding:14px;background:linear-gradient(135deg,#c8a96e,#e2c98a);border:none;border-radius:9px;color:var(--navy);font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(185,138,47,.35)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-ghost{background:#fff;border:1px solid #c9d6e8;color:var(--navy-mid);font-weight:600;box-shadow:none}
+  .privacy{font-size:.7rem;color:var(--muted);text-align:center;margin-top:12px}
+  .hint{font-size:.78rem;color:var(--muted);line-height:1.6;margin-bottom:14px}
+  .success-box{text-align:center;padding:40px 20px}
+  .success-box .tick{font-size:3rem;margin-bottom:16px}
+  .success-box h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#15803d;margin-bottom:10px}
+  .success-box p{color:var(--muted);font-size:.88rem;line-height:1.7}
+  .success-box a{color:var(--gold);text-decoration:none;font-weight:600}
+  .cibil-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .cibil-score-display{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--navy)}
+  .cibil-tag{font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:20px}
+  .tag-good{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+  .tag-avg{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+  .tag-poor{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+  input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;border:none;padding:0;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 1px 5px rgba(18,41,77,.35);cursor:pointer}
+  .range-labels{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-top:6px}
+  .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .check-item{display:flex;gap:8px;align-items:flex-start;background:#f6f9fd;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:.82rem;cursor:pointer;color:var(--text)}
+  .check-item input{margin-top:2px;accent-color:var(--gold);flex:0 0 auto}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;line-height:1.5;margin:16px 0;cursor:pointer;color:var(--text)}
+  .consent input{margin-top:3px;accent-color:var(--gold);flex:0 0 auto;width:18px;height:18px}
+  @media(max-width:480px){.field-row,.check-grid{grid-template-columns:1fr}.form-card{padding:20px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand"><img src="data:image/webp;base64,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" alt="Niluv Finance — We don't just apply, we align."></div>
+  <a href="index.html" class="nav-back">← Back to Home</a>
+</nav>
+<div class="wrapper">
+  <div class="page-header">
+    <div class="badge"><svg class="badge-icon" viewBox="0 0 48 48" role="img" aria-label="Loan enquiry" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="badgeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3a6b"/><stop offset="1" stop-color="#12294d"/></linearGradient><linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c98a"/><stop offset="1" stop-color="#b98a2f"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#badgeGrad)" stroke="url(#goldGrad)" stroke-width="1.6"/><path d="M17 11h10l6 6v19a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 15 36V13.5A2.5 2.5 0 0 1 17 11z" fill="#fdf8ec"/><path d="M27 11v6h6" fill="none" stroke="#d9c48f" stroke-width="1.6" stroke-linejoin="round"/><path d="M19 21h10M19 25.5h10M19 30h6" stroke="#1b3a6b" stroke-width="1.8" stroke-linecap="round" opacity=".75"/><circle cx="33.5" cy="34.5" r="7" fill="url(#goldGrad)" stroke="#fdf8ec" stroke-width="1.6"/><path d="M30.2 34.6l2.3 2.3 4.2-4.6" fill="none" stroke="#12294d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M38.6 8.2a5.4 5.4 0 1 0 2.2 7.1 6.4 6.4 0 0 1-2.2-7.1z" fill="url(#goldGrad)"/></svg><span>Loan Enquiry</span></div>
+    <h1>Tell Us What You Need</h1>
+    <p>Step 1 takes less than a minute. Our team will get back to you within 24 hours with the best options for your profile.</p>
+  </div>
+  <div class="form-card">
+
+  <!-- ============ STEP 1: basic filter only ============ -->
+  <div id="step1" class="screen active">
+    <div class="section-title">Step 1 of 2 · Basic Details</div>
+    <div class="field-row">
+      <div class="field"><label>Full Name *</label><input id="fname" autocomplete="name" placeholder="e.g. Rajesh Kumar"></div>
+      <div class="field"><label>Phone Number *</label><input id="fphone" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="e.g. 98765 43210"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>City *</label><input id="fcity" placeholder="e.g. Chennai"></div>
+      <div class="field"><label>Loan Amount Required</label><input id="famount" placeholder="e.g. ₹5,00,000"></div>
+    </div>
+    <div class="field"><label>Loan Type *</label>
+      <select id="loanType" onchange="showFields()">
+        <option value="">— Select Loan Type —</option>
+        <option value="Personal Loan">💳 Personal Loan</option>
+        <option value="Business Loan">🏢 Business Loan</option>
+        <option value="Professional Loan">👔 Professional Loan</option>
+        <option value="Home Loan">🏠 Home Loan</option>
+        <option value="LAP">🏦 Loan Against Property (LAP)</option>
+        <option value="Education Loan">🎓 Education Loan</option>
+      </select>
+    </div>
+
+    <!-- Personal: only these 3 -->
+    <section class="loan-section" data-loan="Personal Loan">
+      <div class="field"><label>Employment Type</label>
+        <select id="p-employment"><option>Salaried</option><option>Self Employed</option><option>Business Owner</option></select></div>
+      <div class="field-row">
+        <div class="field"><label>Monthly Income (₹)</label><input id="p-income" inputmode="numeric" placeholder="e.g. 50,000"></div>
+        <div class="field"><label>Existing EMI / Month (₹)</label><input id="p-emi" inputmode="numeric" placeholder="0 if none"></div>
+      </div>
+    </section>
+
+    <!-- Business: only these 3 -->
+    <section class="loan-section" data-loan="Business Loan">
+      <div class="field-row">
+        <div class="field"><label>Annual Turnover (₹L)</label><input id="b-turnover" placeholder="e.g. 24"></div>
+        <div class="field"><label>Business Vintage (years)</label><input id="b-vintage" type="number" min="0" placeholder="e.g. 4"></div>
+      </div>
+      <div class="field"><label>Existing EMI / Month (₹)</label><input id="b-emi" inputmode="numeric" placeholder="0 if none"></div>
+    </section>
+
+    <!-- Professional: only these 2 -->
+    <section class="loan-section" data-loan="Professional Loan">
+      <div class="field"><label>Profession</label>
+        <select id="pr-profession"><option>Doctor / Dentist</option><option>CA / CS / ICWA</option><option>Lawyer / Advocate</option><option>Architect</option><option>Engineer (Consulting)</option><option>Other Professional</option></select></div>
+      <div class="field"><label>Monthly Income (₹)</label><input id="pr-income" inputmode="numeric" placeholder="e.g. 1,00,000"></div>
+    </section>
+
+    <!-- Home: only these 2 -->
+    <section class="loan-section" data-loan="Home Loan">
+      <div class="field-row">
+        <div class="field"><label>Property Value (₹L)</label><input id="h-propval" placeholder="e.g. 80"></div>
+        <div class="field"><label>Monthly Income (₹)</label><input id="h-income" inputmode="numeric" placeholder="e.g. 60,000"></div>
+      </div>
+    </section>
+
+    <!-- LAP: only these 3 -->
+    <section class="loan-section" data-loan="LAP">
+      <div class="field-row">
+        <div class="field"><label>Property Value (₹L)</label><input id="l-propval" placeholder="e.g. 120"></div>
+        <div class="field"><label>Property Type</label>
+          <select id="l-proptype"><option>Residential</option><option>Commercial</option><option>Industrial</option><option>Plot / Land</option></select></div>
+      </div>
+      <div class="field"><label>Monthly Income (₹)</label><input id="l-income" inputmode="numeric" placeholder="e.g. 70,000"></div>
+    </section>
+
+    <!-- Education: only these 3 -->
+    <section class="loan-section" data-loan="Education Loan">
+      <div class="field"><label>Course / Institution Type</label>
+        <select id="e-course"><option>IIT / IIM / NIT (Premium)</option><option>Engineering / Medical (Private)</option><option>MBA / Management</option><option>Study Abroad</option><option>Diploma / Vocational</option><option>Other</option></select></div>
+      <div class="field-row">
+        <div class="field"><label>Study Location</label>
+          <select id="e-location"><option>India</option><option>Abroad – USA / Canada</option><option>Abroad – UK / Europe</option><option>Abroad – Australia / NZ</option><option>Abroad – Other</option></select></div>
+        <div class="field"><label>Co-applicant Income (₹/month)</label><input id="e-coincome" inputmode="numeric" placeholder="e.g. 40,000"></div>
+      </div>
+    </section>
+
+    <div class="field"><label>How Soon Do You Need the Loan? *</label>
+      <select id="ftimeline"><option value="">— Select —</option>
+        <option value="Urgent (within 7 days)">Urgent (within 7 days)</option>
+        <option value="Within 1 month">Within 1 month</option>
+        <option value="1-3 months">1–3 months</option>
+        <option value="Just checking">Just checking</option></select></div>
+
+    <div class="field">
+      <label>CIBIL / Credit Score</label>
+      <div class="cibil-top"><div class="cibil-score-display" id="cibilVal">720</div><div id="cibilTag" class="cibil-tag tag-avg">Average</div></div>
+      <input type="range" id="cibilRange" min="300" max="900" value="720" oninput="updateCibil()">
+      <div class="range-labels"><span>300</span><span>500</span><span>650</span><span>725</span><span>900</span></div>
+      <label class="consent" style="margin:12px 0 0;"><input type="checkbox" id="cibilUnknown" onchange="toggleCibilUnknown()"> <span>I don’t know my CIBIL score</span></label>
+    </div>
+
+    <label class="consent"><input type="checkbox" id="fconsent"> <span>I agree that Niluv Finance may call / WhatsApp me and share my profile with suitable lenders for this loan enquiry. *</span></label>
+    <button class="btn" id="submitBtn" onclick="submitStep1()">Submit Enquiry →</button>
+    <p class="privacy">🔒 Your details are kept private. No PAN / Aadhaar numbers needed now.</p>
+  </div>
+
+  <!-- ============ STEP 2: optional detailed / documents ============ -->
+  <div id="step2" class="screen">
+    <div class="section-title">Step 2 of 2 · Add More Details (Optional)</div>
+    <p class="hint">✅ Your enquiry is saved. Adding these details helps faster approval — or tap Skip and we will call you. All fields optional. No document upload, no PAN / Aadhaar numbers.</p>
+
+    <div class="field-row">
+      <div class="field"><label>Email Address</label><input id="femail" type="email" placeholder="yourmail@example.com"></div>
+      <div class="field"><label>Pincode</label><input id="fpincode" inputmode="numeric" maxlength="6" placeholder="e.g. 600001"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Employer / Business Name</label><input id="forg" placeholder="Company or business name"></div>
+      <div class="field"><label>Years in Job / Business</label><input id="fyears" type="number" min="0" step="0.5" placeholder="e.g. 3"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Salary / Income Credit Mode</label>
+        <select id="fcreditmode"><option value="">— Select —</option><option>Bank transfer</option><option>Cash</option><option>Cheque</option><option>UPI / Other</option></select></div>
+      <div class="field"><label>Existing Loans (count)</label><input id="floancount" type="number" min="0" placeholder="0 if none"></div>
+    </div>
+    <div class="field"><label>Missed EMI / Bounce in Last 6 Months?</label>
+      <select id="fmissed"><option value="">— Select —</option><option>No</option><option>Yes - 1 time</option><option>Yes - 2 or more</option><option>Not sure</option></select></div>
+
+    <!-- Personal detailed -->
+    <section class="loan-section" data-loan="Personal Loan">
+      <div class="section-title">Personal Loan · More Details</div>
+      <div class="field-row">
+        <div class="field"><label>Age (years)</label><input id="p-age" type="number" placeholder="e.g. 32"></div>
+        <div class="field"><label>Purpose of Loan</label>
+          <select id="p-purpose"><option>Wedding / Function</option><option>Medical Emergency</option><option>Travel</option><option>Debt Consolidation</option><option>Home Renovation</option><option>Other</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Employer Type</label><select id="p-emptype"><option value="">— Select —</option><option>Government / PSU</option><option>MNC</option><option>Private company</option><option>Startup</option><option>Self-employed</option></select></div>
+        <div class="field"><label>Salary Account Bank</label><input id="p-salarybank" placeholder="e.g. HDFC Bank"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Total Work Experience (years)</label><input id="p-totalexp" type="number" min="0" step="0.5" placeholder="e.g. 6"></div>
+        <div class="field"><label>Current Job Tenure (years)</label><input id="p-jobtenure" type="number" min="0" step="0.5" placeholder="e.g. 2"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Residence</label><select id="p-residence"><option value="">— Select —</option><option>Own house</option><option>Rented</option><option>With family</option><option>Company accommodation</option></select></div>
+        <div class="field"><label>Years in Current City</label><input id="p-cityyears" type="number" min="0" step="0.5" placeholder="e.g. 5"></div>
+      </div>
+      <div class="field"><label>Credit Card Outstanding (₹)</label><input id="p-ccoutstanding" placeholder="0 if none"></div>
+    </section>
+
+    <!-- Business detailed -->
+    <section class="loan-section" data-loan="Business Loan">
+      <div class="section-title">Business Loan · More Details</div>
+      <div class="field-row">
+        <div class="field"><label>Monthly Income / Drawings (₹)</label><input id="b-income" placeholder="e.g. 80,000"></div>
+        <div class="field"><label>Nature of Business</label>
+          <select id="b-nature"><option>Trading</option><option>Manufacturing</option><option>Services</option><option>Retail / Shop</option><option>Restaurant / Food</option><option>Other</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Business Constitution</label><select id="b-constitution"><option value="">— Select —</option><option>Proprietorship</option><option>Partnership</option><option>LLP</option><option>Private Limited</option><option>Other</option></select></div>
+        <div class="field"><label>GST Registered?</label><select id="b-gst"><option value="">— Select —</option><option>Yes</option><option>No</option><option>Applied</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>ITR Filed (years)</label><input id="b-itryears" type="number" min="0" placeholder="e.g. 3"></div>
+        <div class="field"><label>Current Account Bank</label><input id="b-bank" placeholder="e.g. ICICI Bank"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Existing Business Loan?</label><select id="b-existingloan"><option value="">— Select —</option><option>No</option><option>Yes</option></select></div>
+        <div class="field"><label>Office / Shop</label><select id="b-premises"><option value="">— Select —</option><option>Owned</option><option>Rented</option><option>Home-based</option></select></div>
+      </div>
+    </section>
+
+    <!-- Professional detailed -->
+    <section class="loan-section" data-loan="Professional Loan">
+      <div class="section-title">Professional Loan · More Details</div>
+      <div class="field-row">
+        <div class="field"><label>Existing EMI / Month (₹)</label><input id="pr-emi" placeholder="0 if none"></div>
+        <div class="field"><label>Purpose</label>
+          <select id="pr-purpose"><option>Clinic / Chamber Setup</option><option>Equipment Purchase</option><option>Office Expansion</option><option>Working Capital</option><option>Other</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Registration Council / Body</label><input id="pr-council" placeholder="e.g. Medical Council / ICAI / Bar Council"></div>
+        <div class="field"><label>Practice Experience (years)</label><input id="pr-practiceyears" type="number" min="0" step="0.5" placeholder="e.g. 5"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Clinic / Office</label><select id="pr-premises"><option value="">— Select —</option><option>Owned</option><option>Rented</option><option>Planning to set up</option></select></div>
+        <div class="field"><label>ITR Filed (years)</label><input id="pr-itryears" type="number" min="0" placeholder="e.g. 3"></div>
+      </div>
+    </section>
+
+    <!-- Home detailed -->
+    <section class="loan-section" data-loan="Home Loan">
+      <div class="section-title">Home Loan · More Details</div>
+      <div class="field-row">
+        <div class="field"><label>Existing EMI / Month (₹)</label><input id="h-emi" placeholder="0 if none"></div>
+        <div class="field"><label>Property Status</label>
+          <select id="h-propstatus"><option>Ready to Move</option><option>Under Construction</option><option>Plot Purchase</option><option>Self Construction</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Property City / Area</label><input id="h-proparea" placeholder="e.g. Porur, Chennai"></div>
+        <div class="field"><label>Builder Project or Resale?</label><select id="h-purchase"><option value="">— Select —</option><option>Builder project</option><option>Resale</option><option>Plot + construction</option><option>Not finalised</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Agreement / Booking Done?</label><select id="h-agreement"><option value="">— Select —</option><option>Yes</option><option>No</option><option>In discussion</option></select></div>
+        <div class="field"><label>Down Payment Ready (₹)</label><input id="h-downpayment" placeholder="e.g. 10,00,000"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Co-applicant Available?</label><select id="h-coapplicant"><option value="">— Select —</option><option>Yes - spouse</option><option>Yes - parent</option><option>Yes - other</option><option>No</option></select></div>
+        <div class="field"><label>Existing Home Loan?</label><select id="h-existingloan"><option value="">— Select —</option><option>No</option><option>Yes</option></select></div>
+      </div>
+    </section>
+
+    <!-- LAP detailed -->
+    <section class="loan-section" data-loan="LAP">
+      <div class="section-title">LAP · More Details</div>
+      <div class="field-row">
+        <div class="field"><label>Existing EMI / Month (₹)</label><input id="l-emi" placeholder="0 if none"></div>
+        <div class="field"><label>Property City / Area</label><input id="l-proparea" placeholder="e.g. Anna Nagar, Chennai"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Ownership</label><select id="l-ownership"><option value="">— Select —</option><option>Single owner</option><option>Joint owners</option><option>Family property</option></select></div>
+        <div class="field"><label>Property Age (years)</label><input id="l-propage" type="number" min="0" placeholder="e.g. 8"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Existing Loan on This Property?</label><select id="l-existingloan"><option value="">— Select —</option><option>No</option><option>Yes</option></select></div>
+        <div class="field"><label>End Use of Loan</label><select id="l-enduse"><option value="">— Select —</option><option>Business expansion</option><option>Working capital</option><option>Debt consolidation</option><option>Property purchase</option><option>Personal need</option><option>Other</option></select></div>
+      </div>
+    </section>
+
+    <!-- Education detailed -->
+    <section class="loan-section" data-loan="Education Loan">
+      <div class="section-title">Education Loan · More Details</div>
+      <div class="field-row">
+        <div class="field"><label>Student Age</label><input id="e-age" type="number" placeholder="e.g. 21"></div>
+        <div class="field"><label>Admission Confirmed?</label><select id="e-admission"><option value="">— Select —</option><option>Yes - offer letter received</option><option>Applied</option><option>Planning</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>College / University Name</label><input id="e-college" placeholder="e.g. Anna University"></div>
+        <div class="field"><label>Course Name</label><input id="e-coursename" placeholder="e.g. B.E. CSE / MS Data Science"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Total Course Fee (₹)</label><input id="e-totalfee" placeholder="e.g. 8,00,000"></div>
+        <div class="field"><label>Own Contribution / Margin (₹)</label><input id="e-margin" placeholder="e.g. 1,00,000"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Co-applicant Relation</label><select id="e-corelation"><option value="">— Select —</option><option>Father</option><option>Mother</option><option>Spouse</option><option>Guardian</option><option>Other</option></select></div>
+        <div class="field"><label>Collateral Available?</label><select id="e-collateral"><option value="">— Select —</option><option>Yes - property</option><option>Yes - FD / other</option><option>No</option><option>Not sure</option></select></div>
+      </div>
+    </section>
+
+    <hr class="divider">
+    <div class="section-title">Documents Ready</div>
+    <p class="hint">Tick what you have ready — bank statement, salary slips etc. No upload needed now; we collect documents only after speaking with you.</p>
+    <div class="check-grid">
+      <label class="check-item"><input type="checkbox" name="doc" value="PAN card"> PAN card</label>
+      <label class="check-item"><input type="checkbox" name="doc" value="Aadhaar card"> Aadhaar card</label>
+      <label class="check-item"><input type="checkbox" name="doc" value="Salary slips"> Salary slips</label>
+      <label class="check-item"><input type="checkbox" name="doc" value="Bank statement"> Bank statement</label>
+      <label class="check-item"><input type="checkbox" name="doc" value="ITR"> ITR</label>
+      <label class="check-item"><input type="checkbox" name="doc" value="Business / property papers"> Business / property papers</label>
+    </div>
+    <div class="field"><label>Additional Message (Optional)</label><textarea id="fmessage" rows="3" placeholder="Any other details you'd like to share…"></textarea></div>
+    <button class="btn" id="submitBtn2" onclick="submitStep2()">Submit More Details →</button>
+    <button class="btn btn-ghost" onclick="showSuccess()">Skip — Just Call Me</button>
+  </div>
+
+  <!-- Success -->
+  <div id="successBox" class="screen success-box">
+    <div class="tick">✅</div>
+    <h3>Enquiry Submitted!</h3>
+    <p>Thank you! Our team will review your details and reach out within <strong style="color:var(--navy);">24 hours</strong>.<br><br>
+    For urgent queries, WhatsApp us directly:<br>
+    <a href="https://wa.me/918122288545" target="_blank">+91 81222 88545</a></p>
+  </div>
+
+  </div>
+</div>
+<script>
+const WEBHOOK = 'https://script.google.com/macros/s/AKfycbzLxKzCouEAFGC4xODLigFZXEZI62wNj8gBZyjezY2RQdM0-kjBN1j_baHaFHUP6OSwrA/exec';
+
+function val(id){const el=document.getElementById(id);return el?el.value:'';}
+function cleanPhone(raw){let d=String(raw||'').replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d=d.slice(1);return d;}
+function leadSource(){const q=new URLSearchParams(window.location.search);return q.get('utm_source')||q.get('source')||'website';}
+
+/* Show ONLY the selected loan's sections (Step 1 + Step 2); hide every other loan. */
+function showFields(){
+  const loan = val('loanType');
+  document.querySelectorAll('.loan-section').forEach(function(s){
+    s.classList.toggle('active', s.getAttribute('data-loan') === loan);
+  });
+}
+function updateCibil(){
+  const v=parseInt(document.getElementById('cibilRange').value,10);
+  document.getElementById('cibilVal').textContent=v;
+  const tag=document.getElementById('cibilTag');
+  if(v>=750){tag.textContent='Good';tag.className='cibil-tag tag-good';}
+  else if(v>=650){tag.textContent='Average';tag.className='cibil-tag tag-avg';}
+  else{tag.textContent='Poor';tag.className='cibil-tag tag-poor';}
+  const pct=(v-300)/600*100;
+  document.getElementById('cibilRange').style.background='linear-gradient(to right, var(--gold) '+pct+'%, var(--navy-light) '+pct+'%)';
+}
+function toggleCibilUnknown(){
+  const unknown=document.getElementById('cibilUnknown').checked;
+  document.getElementById('cibilRange').disabled=unknown;
+  if(unknown){document.getElementById('cibilVal').textContent='—';const t=document.getElementById('cibilTag');t.textContent="Don't know";t.className='cibil-tag tag-avg';}
+  else updateCibil();
+}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('active',s.id===id);});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showSuccess(){showScreen('successBox');}
+
+/* Essential Step 1 fields per loan */
+function step1Fields(loan){
+  if(loan==='Personal Loan')return{emp_type:val('p-employment'),monthly_income:val('p-income'),existing_emi:val('p-emi')};
+  if(loan==='Business Loan')return{annual_turnover:val('b-turnover'),business_vintage:val('b-vintage'),existing_emi:val('b-emi')};
+  if(loan==='Professional Loan')return{profession:val('pr-profession'),monthly_income:val('pr-income')};
+  if(loan==='Home Loan')return{property_value:val('h-propval'),monthly_income:val('h-income')};
+  if(loan==='LAP')return{property_value:val('l-propval'),property_type:val('l-proptype'),monthly_income:val('l-income')};
+  if(loan==='Education Loan')return{course_type:val('e-course'),study_location:val('e-location'),co_applicant_income:val('e-coincome')};
+  return{};
+}
+/* Detailed Step 2 fields per loan */
+function step2Fields(loan){
+  if(loan==='Personal Loan')return{age:val('p-age'),purpose:val('p-purpose'),employer_type:val('p-emptype'),salary_bank:val('p-salarybank'),total_work_experience:val('p-totalexp'),current_job_tenure:val('p-jobtenure'),residence_type:val('p-residence'),years_in_city:val('p-cityyears'),credit_card_outstanding:val('p-ccoutstanding')};
+  if(loan==='Business Loan')return{monthly_income:val('b-income'),nature:val('b-nature'),business_constitution:val('b-constitution'),gst_registered:val('b-gst'),itr_filed_years:val('b-itryears'),current_account_bank:val('b-bank'),existing_business_loan:val('b-existingloan'),business_premises:val('b-premises')};
+  if(loan==='Professional Loan')return{existing_emi:val('pr-emi'),purpose:val('pr-purpose'),registration_council:val('pr-council'),practice_years:val('pr-practiceyears'),professional_premises:val('pr-premises'),itr_filed_years:val('pr-itryears')};
+  if(loan==='Home Loan')return{existing_emi:val('h-emi'),property_status:val('h-propstatus'),property_city_area:val('h-proparea'),purchase_type:val('h-purchase'),agreement_done:val('h-agreement'),down_payment_ready:val('h-downpayment'),co_applicant:val('h-coapplicant'),existing_home_loan:val('h-existingloan')};
+  if(loan==='LAP')return{existing_emi:val('l-emi'),property_city_area:val('l-proparea'),property_ownership:val('l-ownership'),property_age:val('l-propage'),existing_loan_on_property:val('l-existingloan'),end_use:val('l-enduse')};
+  if(loan==='Education Loan')return{student_age:val('e-age'),admission_confirmed:val('e-admission'),college_university:val('e-college'),course_name:val('e-coursename'),total_course_fee:val('e-totalfee'),own_contribution_margin:val('e-margin'),co_applicant_relation:val('e-corelation'),collateral_available:val('e-collateral')};
+  return{};
+}
+function basePayload(stage){
+  const loan=val('loanType');
+  return Object.assign({
+    stage:stage, loan_type:loan,
+    name:val('fname').trim(), phone:cleanPhone(val('fphone')),
+    city:val('fcity').trim(), loan_amount:val('famount'),
+    loan_timeline:val('ftimeline'),
+    cibil_score:document.getElementById('cibilUnknown').checked?"Don't know":document.getElementById('cibilRange').value,
+    consent:'Yes', source:leadSource(),
+    timestamp:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})
+  }, step1Fields(loan));
+}
+async function post(payload){
+  try{await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}catch(e){}
+}
+async function submitStep1(){
+  const name=val('fname').trim(), phone=cleanPhone(val('fphone')), loan=val('loanType');
+  if(!name){alert('Please enter your name.');return;}
+  if(!/^[6-9]\d{9}$/.test(phone)){alert('Please enter a valid 10-digit Indian mobile number.');return;}
+  if(!val('fcity').trim()){alert('Please enter your city.');return;}
+  if(!loan){alert('Please select a loan type.');return;}
+  if(!val('ftimeline')){alert('Please tell us how soon you need the loan.');return;}
+  if(!document.getElementById('fconsent').checked){alert('Please tick the consent box so we can contact you.');return;}
+  const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting…';
+  await post(basePayload('step1'));
+  showFields(); /* ensure Step 2 shows only this loan's detailed section */
+  showScreen('step2');
+}
+async function submitStep2(){
+  const loan=val('loanType');
+  if(val('fpincode').trim() && !/^\d{6}$/.test(val('fpincode').trim())){alert('Pincode should be 6 digits, or leave it blank.');return;}
+  const btn=document.getElementById('submitBtn2');btn.disabled=true;btn.textContent='Submitting…';
+  const docs=Array.from(document.querySelectorAll('input[name="doc"]:checked'));
+  const payload=Object.assign(basePayload('step2'), step2Fields(loan), {
+    email:val('femail'), pincode:val('fpincode').trim(),
+    employer_business_name:val('forg').trim(), years_in_job_business:val('fyears'),
+    income_credit_mode:val('fcreditmode'), existing_loan_count:val('floancount'),
+    missed_emi_bounce_6m:val('fmissed'),
+    documents_ready:docs.map(function(x){return x.value;}).join(', '),
+    documents_ready_count:docs.length,
+    message:val('fmessage')
+  });
+  await post(payload);
+  showSuccess();
+}
+window.onload=function(){showFields();updateCibil();};
+</script>
+</body>
+</html>
